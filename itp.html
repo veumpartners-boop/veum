@@ -108,7 +108,6 @@ footer a{color:#fff}
     <div class="block-title">확인</div>
     <div class="field"><label class="label" for="signCompany">회사<span class="req">*</span></label><input type="text" id="signCompany" autocomplete="organization"></div>
     <div class="field"><label class="label" for="leader">현장팀장 이름<span class="req">*</span></label><input type="text" id="leader" autocomplete="name"></div>
-    <div class="field"><label class="label" for="position">직책</label><input type="text" id="position"></div>
     <div class="field"><label class="label" for="signName">확인(서명)<span class="req">*</span></label><input type="text" id="signName" autocomplete="name"><p class="help">이름을 입력해 서명을 대신합니다.</p></div>
     <div class="field"><label class="label" for="signDate">날짜<span class="req">*</span></label><input type="date" id="signDate"></div>
   </section>
@@ -277,7 +276,7 @@ async function submit() {
       checked: state[si].na ? [] : s.items.filter((_, i) => state[si].checked.has(i))
     })),
     note: $('note').value.trim(),
-    signCompany: $('signCompany').value.trim(), leader: $('leader').value.trim(), position: $('position').value.trim(),
+    signCompany: $('signCompany').value.trim(), leader: $('leader').value.trim(), position: '',
     signName: $('signName').value.trim(), signDate: $('signDate').value
   };
 
