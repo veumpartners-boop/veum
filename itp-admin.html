@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITP 체크리스트 관리 | 비움앤타일</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F4F4;--ink:#111111;--y:#F5BC00;--muted:#777777;--card:#FFFFFF;--soft:#F1F1F1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+header{background:var(--ink);color:#fff;padding:26px 0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+.brand{font-weight:700;letter-spacing:.14em;font-size:12px;opacity:.75}
+h1{font-size:26px;font-weight:900;margin-top:6px}
+main.wrap{padding-top:28px;padding-bottom:48px}
+.card{background:var(--card);border-radius:16px;padding:24px}
+input[type=text],input[type=password]{font:inherit;font-size:16px;padding:12px 14px;border:0;background:var(--soft);border-radius:10px;color:var(--ink);outline:none;width:100%}
+input:focus{box-shadow:inset 0 0 0 2px var(--ink)}
+.btn{font:inherit;font-size:15px;font-weight:700;padding:12px 18px;border-radius:10px;border:0;background:var(--ink);color:#fff;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.accent{background:var(--y);color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center}
+.muted{color:var(--muted);font-size:14px}
+
+#login{max-width:420px;margin:60px auto}
+#login h2{font-size:22px;font-weight:900;margin-bottom:14px}
+
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.toolbar input{flex:1;min-width:220px}
+.stats{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.stat{background:var(--card);border-radius:14px;padding:16px 20px;min-width:150px}
+.stat .n{font-size:28px;font-weight:900;line-height:1.2}
+.stat .n.hot{background:var(--y);display:inline-block;padding:0 12px;border-radius:8px;margin-top:2px}
+
+.list{display:grid;gap:10px}
+.entry{background:var(--card);border-radius:14px;padding:18px 20px;cursor:pointer;display:grid;grid-template-columns:110px 1fr auto;gap:18px;align-items:center}
+.entry:hover{background:#FAFAFA;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.entry .date{font-weight:700}
+.entry .addr{font-weight:700;font-size:17px}
+.entry .sub{font-size:14px;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--soft)}
+.chip.full{background:var(--ink);color:#fff}
+.chip.na{color:var(--muted)}
+.badge{font-size:14px;font-weight:900;padding:7px 12px;border-radius:999px;background:var(--soft);white-space:nowrap}
+.badge.hot{background:var(--y);color:var(--ink)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+
+#detail{display:none}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab{font:inherit;font-size:15px;font-weight:700;padding:10px 18px;border-radius:999px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.tab.active{background:var(--ink);color:#fff}
+.tab .c{margin-left:6px;opacity:.6}
+.badges{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.badge.done{background:var(--ink);color:#fff}
+.entry.reviewed .addr{color:#555}
+.review{background:var(--soft);border-radius:14px;padding:18px 20px;margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.review .st{font-weight:900;font-size:17px}
+.review .st.done{background:var(--ink);color:#fff;padding:4px 14px;border-radius:8px}
+.review input{flex:1;min-width:200px;background:#fff}
+.review .info{font-size:14px;color:var(--muted)}
+.d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.d-title{font-size:24px;font-weight:900;line-height:1.35}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 24px;margin-top:4px}
+.meta .k{font-size:13px;color:var(--muted)}
+.meta .v{font-weight:700}
+.sec{margin-top:16px}
+.sec h3{font-size:19px;font-weight:900;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.it{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;margin-bottom:6px;background:var(--soft)}
+.it .mk{flex:0 0 22px;height:22px;border-radius:6px;position:relative;margin-top:1px;background:#fff;box-shadow:inset 0 0 0 2px #CFCFCF}
+.it.ok .mk{background:var(--y);box-shadow:none}
+.it.ok .mk::after{content:"";position:absolute;left:8px;top:3px;width:5px;height:11px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.it.miss{background:#FCEDB0}
+.it.miss .txt::after{content:"  미확인";color:var(--ink);font-weight:900;font-size:13px}
+.note{white-space:pre-wrap;background:var(--soft);border-radius:10px;padding:14px}
+
+#linkMaker{display:none;margin-bottom:18px}
+#linkMaker .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+#linkOut{word-break:break-all;font-size:14px;background:var(--soft);border-radius:10px;padding:12px;margin-top:10px;display:none}
+
+footer{background:var(--ink);color:#BDBDBD;padding:22px 0;font-size:14px}
+footer b{color:#fff}
+
+@media (max-width:700px){
+  .wrap{padding:0 16px}
+  .entry{grid-template-columns:1fr;gap:6px}
+  .badges{flex-direction:row;align-items:center}
+  #linkMaker .grid{grid-template-columns:1fr}
+}
+@media print{
+  header,footer,.toolbar,.stats,#list,#linkMaker,.noprint{display:none!important}
+  body{background:#fff}
+  .card{padding:0}
+  #detail{display:block!important}
+  .it{break-inside:avoid}
+  .tabs,.review button,.review input{display:none!important}
+  .review{padding:10px 0;background:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">VE:UM &amp; TILE PARTNERS</div><h1>ITP 체크리스트 관리</h1></div></header>
+
+<main class="wrap">
+  <div id="login" class="card">
+    <h2>관리자 확인</h2>
+    <p class="muted" style="margin-bottom:14px">Apps Script에 설정한 관리자 비밀번호를 입력해 주세요.</p>
+    <div class="row"><input type="password" id="keyInput" placeholder="비밀번호"><button class="btn" id="loginBtn">열기</button></div>
+    <p class="muted" id="loginErr" style="color:var(--ink);font-weight:700;margin-top:10px"></p>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="toolbar noprint">
+      <input type="text" id="search" placeholder="현장주소, 계약처, 회사, 팀장 이름으로 검색">
+      <button class="btn ghost" id="onlyMiss">미확인 있는 것만</button>
+      <button class="btn ghost" id="toggleLink">작업자 링크 만들기</button>
+      <button class="btn" id="reload">새로고침</button>
+    </div>
+
+    <div id="linkMaker" class="card">
+      <b>현장 정보를 미리 채운 링크</b>
+      <p class="muted">작업자에게 카톡으로 보내면 현장주소, 계약처가 입력된 상태로 열립니다.</p>
+      <div class="grid">
+        <input type="text" id="lmAddr" placeholder="현장주소">
+        <input type="text" id="lmClient" placeholder="계약처">
+        <input type="text" id="lmCompany" placeholder="시공 회사 (선택)">
+        <input type="text" id="lmLeader" placeholder="현장팀장 (선택)">
+      </div>
+      <div class="row"><button class="btn accent" id="makeLink">링크 만들고 복사</button><span class="muted" id="copied"></span></div>
+      <div id="linkOut"></div>
+    </div>
+
+    <div class="stats" id="stats"></div>
+    <div class="tabs noprint" id="tabs"></div>
+    <div class="list" id="list"></div>
+
+    <div id="detail" class="card"></div>
+  </div>
+</main>
+
+<footer><div class="wrap"><b>비움앤타일 파트너스</b> · 카카오톡 채널 비움앤타일 · veum.kr</div></footer>
+
+<script>
+/* ===== 설정 ===== */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxJGQJOYfYcTcylWE_tPBPpDPChlR0AdyAai9Wh5Lg9EPJs9WBDfgH7NHj__jgJNQ9Fag/exec';
+const WORKER_URL = 'https://veum.kr/itp.html';   // 작업자 페이지를 올린 주소
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let rows = [], onlyMiss = false, key = '', view = 'all';
+
+function store(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+const missCount = r => r.sections.reduce((n, s) => s.na ? n : n + s.items.length - s.checked.length, 0);
+
+async function fetchRows() {
+  const res = await fetch(SCRIPT_URL + '?action=list&key=' + encodeURIComponent(key));
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.error);
+  return out.rows;
+}
+
+async function login(k) {
+  key = k;
+  $('loginErr').textContent = '';
+  try {
+    rows = await fetchRows();
+    store('itpKey', key);
+    $('login').style.display = 'none';
+    $('app').style.display = 'block';
+    renderList();
+  } catch (e) {
+    store('itpKey', null);
+    $('loginErr').textContent = e.message === 'auth' ? '비밀번호가 맞지 않습니다.' : '불러오지 못했습니다. 주소 설정을 확인해 주세요.';
+  }
+}
+
+function renderList() {
+  const q = $('search').value.trim().toLowerCase();
+  const list = rows.filter(r => {
+    if (onlyMiss && !missCount(r)) return false;
+    if (view === 'pending' && r.reviewed) return false;
+    if (view === 'done' && !r.reviewed) return false;
+    if (!q) return true;
+    return [r.address, r.client, r.company, r.leader, r.signCompany].join(' ').toLowerCase().includes(q);
+  });
+
+  const thisMonth = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 7);
+  const monthN = rows.filter(r => (r.inspectDate || '').startsWith(thisMonth)).length;
+  const missN = rows.filter(r => missCount(r) > 0 && !r.reviewed).length;
+  const pendN = rows.filter(r => !r.reviewed).length;
+  $('stats').innerHTML =
+    '<div class="stat"><div class="muted">전체 접수</div><div class="n">' + rows.length + '</div></div>' +
+    '<div class="stat"><div class="muted">이번 달</div><div class="n">' + monthN + '</div></div>' +
+    '<div class="stat"><div class="muted">검토 대기</div><div class="n">' + pendN + '</div></div>' +
+    '<div class="stat"><div class="muted">검토 대기 중 미확인 있음</div><div class="n' + (missN ? ' hot' : '') + '">' + missN + '</div></div>';
+  const tabs = [['all', '전체', rows.length], ['pending', '검토 대기', pendN], ['done', '검토 완료', rows.length - pendN]];
+  $('tabs').innerHTML = tabs.map(([v, t, c]) => '<button class="tab' + (view === v ? ' active' : '') + '" data-v="' + v + '">' + t + '<span class="c">' + c + '</span></button>').join('');
+  $('tabs').querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => { view = b.dataset.v; renderList(); }));
+
+  $('list').innerHTML = list.length ? list.map((r) => {
+    const m = missCount(r);
+    const chips = r.sections.map(s => {
+      if (s.na) return '<span class="chip na">' + s.name + ' 해당없음</span>';
+      const full = s.checked.length === s.items.length;
+      return '<span class="chip' + (full ? ' full' : '') + '">' + s.name + ' ' + s.checked.length + '/' + s.items.length + '</span>';
+    }).join('');
+    return '<div class="entry' + (r.reviewed ? ' reviewed' : '') + '" data-id="' + esc(r.id) + '">' +
+      '<div><div class="date">' + esc(r.inspectDate) + '</div><div class="sub">' + esc(r.id) + '</div></div>' +
+      '<div><div class="addr">' + esc(r.address) + '</div><div class="sub">' + esc(r.client) + ' · ' + esc(r.company) + ' · ' + esc(r.leader) + '</div><div class="chips">' + chips + '</div></div>' +
+      '<div class="badges">' + (r.reviewed ? '<div class="badge done">검토 완료</div>' : '') +
+      '<div class="badge' + (m && !r.reviewed ? ' hot' : '') + '">' + (m ? '미확인 ' + m : '전체 확인') + '</div></div></div>';
+  }).join('') : '<div class="empty card">해당하는 체크리스트가 없습니다.</div>';
+
+  $('list').querySelectorAll('.entry').forEach(el => el.addEventListener('click', () => showDetail(el.dataset.id)));
+}
+
+function showDetail(id) {
+  const r = rows.find(x => x.id === id);
+  if (!r) return;
+  const m = missCount(r);
+  const meta = [['접수번호', r.id], ['제출시각', r.submittedAt], ['점검일', r.inspectDate], ['계약처', r.client],
+    ['시공 회사', r.company], ['현장팀장', r.leader + (r.position ? ' (' + r.position + ')' : '')],
+    ['확인(서명)', r.signName + ' · ' + r.signDate], ['서명 회사', r.signCompany]];
+  $('detail').innerHTML =
+    '<div class="d-head"><div><div class="muted">타일 시공 ITP 체크리스트</div><div class="d-title">' + esc(r.address) + '</div></div>' +
+    '<div class="row noprint"><button class="btn ghost" id="back">목록으로</button><button class="btn" onclick="window.print()">인쇄 / PDF</button></div></div>' +
+    '<div class="meta">' + meta.map(([k, v]) => '<div><div class="k">' + k + '</div><div class="v">' + esc(v) + '</div></div>').join('') + '</div>' +
+    reviewPanel(r) +
+    '<p style="margin-top:18px"><span style="display:inline-block;font-weight:900;font-size:18px;padding:4px 14px;border-radius:8px;background:' + (m ? 'var(--y)' : 'var(--soft)') + '">' + (m ? '미확인 항목 ' + m + '개' : '모든 항목 확인 완료') + '</span></p>' +
+    r.sections.map(s => '<div class="sec"><h3>' + esc(s.name) + '<span class="muted" style="font-weight:700">' +
+      (s.na ? '해당 없음' : s.checked.length + ' / ' + s.items.length) + '</span></h3>' +
+      (s.na ? '' : s.items.map(it => {
+        const ok = s.checked.includes(it);
+        return '<div class="it ' + (ok ? 'ok' : 'miss') + '"><span class="mk"></span><span class="txt">' + esc(it) + '</span></div>';
+      }).join('')) + '</div>').join('') +
+    (r.note ? '<div class="sec"><h3>비고 / 특이사항</h3><div class="note">' + esc(r.note) + '</div></div>' : '') +
+    '<p class="muted" style="margin-top:18px">상기에 표기되어 있지 않은 항목은 보편적 마감형태를 따릅니다.</p>';
+  $('list').style.display = 'none';
+  $('stats').style.display = 'none';
+  document.querySelector('.toolbar').style.display = 'none';
+  $('linkMaker').style.display = 'none';
+  $('detail').style.display = 'block';
+  $('tabs').style.display = 'none';
+  $('back').addEventListener('click', backToList);
+  bindReview(r);
+  window.scrollTo(0, 0);
+}
+
+function backToList() {
+  $('detail').style.display = 'none';
+  $('list').style.display = '';
+  $('stats').style.display = '';
+  document.querySelector('.toolbar').style.display = '';
+  $('tabs').style.display = '';
+  renderList();
+}
+
+function reviewPanel(r) {
+  if (r.reviewed) {
+    return '<div class="review"><span class="st done">검토 완료</span>' +
+      '<span class="info">' + esc(r.reviewedAt) + (r.reviewMemo ? ' · ' + esc(r.reviewMemo) : '') + '</span>' +
+      '<span style="flex:1"></span><button class="btn ghost" id="rvUndo" style="background:#fff">완료 취소</button></div>';
+  }
+  return '<div class="review"><span class="st">검토 대기</span>' +
+    '<input type="text" id="rvMemo" placeholder="검토 메모 (선택) 예: 미확인 항목 현장 통화로 확인">' +
+    '<button class="btn accent" id="rvDone">검토 완료로 표시</button></div>';
+}
+
+function bindReview(r) {
+  const btn = $('rvDone') || $('rvUndo');
+  btn.addEventListener('click', async () => {
+    const done = !r.reviewed;
+    btn.disabled = true; btn.textContent = '저장 중...';
+    try {
+      const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'review', key: key, id: r.id, done: done, memo: done && $('rvMemo') ? $('rvMemo').value.trim() : '' }) });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error);
+      r.reviewed = out.reviewed; r.reviewedAt = out.reviewedAt; r.reviewMemo = out.reviewMemo;
+      showDetail(r.id);
+    } catch (e) {
+      btn.disabled = false; btn.textContent = done ? '검토 완료로 표시' : '완료 취소';
+      alert('저장하지 못했습니다. 다시 눌러 주세요.');
+    }
+  });
+}
+
+$('loginBtn').addEventListener('click', () => login($('keyInput').value.trim()));
+$('keyInput').addEventListener('keydown', e => { if (e.key === 'Enter') login($('keyInput').value.trim()); });
+$('search').addEventListener('input', renderList);
+$('onlyMiss').addEventListener('click', e => { onlyMiss = !onlyMiss; e.currentTarget.classList.toggle('accent', onlyMiss); e.currentTarget.classList.toggle('ghost', !onlyMiss); renderList(); });
+$('reload').addEventListener('click', async () => { try { rows = await fetchRows(); renderList(); } catch (e) { alert('불러오지 못했습니다.'); } });
+$('toggleLink').addEventListener('click', () => { const lm = $('linkMaker'); lm.style.display = lm.style.display === 'block' ? 'none' : 'block'; });
+$('makeLink').addEventListener('click', async () => {
+  const p = new URLSearchParams();
+  [['addr', 'lmAddr'], ['client', 'lmClient'], ['company', 'lmCompany'], ['leader', 'lmLeader']].forEach(([k, id]) => { const v = $(id).value.trim(); if (v) p.set(k, v); });
+  const url = WORKER_URL + (p.toString() ? '?' + p.toString() : '');
+  $('linkOut').textContent = url; $('linkOut').style.display = 'block';
+  try { await navigator.clipboard.writeText(url); $('copied').textContent = '복사되었습니다.'; } catch (e) { $('copied').textContent = '아래 링크를 길게 눌러 복사해 주세요.'; }
+});
+
+const saved = load('itpKey');
+if (saved) login(saved);
+</script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>타일 시공 ITP 체크리스트 | 비움앤타일</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F4F4;--ink:#111111;--y:#F5BC00;--muted:#777777;--card:#FFFFFF;--soft:#F1F1F1;--line:#CFCFCF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+header{background:var(--ink);color:#fff;padding:30px 22px 28px}
+.wrap{max-width:640px;margin:0 auto}
+.brand{font-weight:700;letter-spacing:.14em;font-size:12px;opacity:.75}
+h1{font-size:27px;font-weight:900;line-height:1.3;margin-top:10px}
+.lead{font-size:15px;color:#BDBDBD;margin-top:12px}
+main{padding:20px 16px 36px}
+.block{background:var(--card);border-radius:16px;padding:22px 18px;margin-bottom:14px}
+.block-title{font-size:20px;font-weight:900;margin-bottom:16px}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+label.label{display:block;font-weight:700;font-size:15px;margin-bottom:7px}
+.req{color:var(--ink);margin-left:2px}
+.help{font-size:13px;color:var(--muted);margin-top:6px}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:0;background:var(--soft);border-radius:10px;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;min-height:50px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{box-shadow:inset 0 0 0 2px var(--ink)}
+.invalid{box-shadow:inset 0 0 0 3px var(--y)!important;background:#FEF7DC!important}
+
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sec-name{font-size:20px;font-weight:900}
+.sec-state{font-size:15px;font-weight:700;color:var(--muted);white-space:nowrap}
+.sec-state.full{color:var(--ink);background:var(--y);padding:3px 11px;border-radius:999px}
+.chev{display:inline-block;width:10px;height:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-left:12px;margin-bottom:3px;transition:transform .2s}
+.open .chev{transform:rotate(-135deg);margin-bottom:-3px}
+.sec-body{display:none;margin-top:18px}
+.open .sec-body{display:block}
+.sec-tools{display:flex;gap:8px;margin-bottom:12px}
+.pill{font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px;border:0;background:var(--soft);color:var(--ink);cursor:pointer}
+.pill.active{background:var(--ink);color:#fff}
+.na .items{display:none}
+.na-note{display:none;font-size:15px;color:var(--muted);padding:6px 2px}
+.na .na-note{display:block}
+
+.item{display:flex;gap:14px;align-items:flex-start;padding:14px 14px;border-radius:12px;background:var(--soft);margin-bottom:8px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.item:last-child{margin-bottom:0}
+.box{flex:0 0 26px;height:26px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);margin-top:1px;position:relative;transition:background .12s}
+.item.on{background:#FCEDB0}
+.item.on .box{background:var(--y);box-shadow:none}
+.item.on .box::after{content:"";position:absolute;left:9px;top:4px;width:6px;height:12px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.item-text{font-size:16px;line-height:1.55}
+
+.agree{display:flex;gap:14px;align-items:flex-start;cursor:pointer;margin-top:4px}
+.notice{font-size:14px;color:var(--muted);line-height:1.7}
+.notice b{color:var(--ink)}
+
+.submit{display:block;width:100%;font:inherit;font-size:19px;font-weight:900;padding:18px;border:0;border-radius:14px;background:var(--y);color:var(--ink);cursor:pointer;margin-top:6px}
+.submit:disabled{opacity:.55}
+.err{color:var(--ink);background:#FCEDB0;border-radius:10px;padding:12px 14px;font-weight:700;font-size:15px;margin-top:12px;display:none}
+
+footer{background:var(--ink);color:#BDBDBD;padding:26px 22px calc(26px + env(safe-area-inset-bottom));font-size:14px;line-height:1.8}
+footer b{color:#fff;font-size:15px}
+footer a{color:#fff}
+
+.done{display:none;padding:56px 22px 40px;text-align:left}
+.done h2{font-size:28px;font-weight:900;line-height:1.35}
+.done p{font-size:17px;margin-top:14px;color:#444444}
+.done .num{font-size:15px;color:var(--muted);margin-top:22px}
+.done .kakao{display:inline-block;margin-top:26px;font-weight:900;font-size:17px;padding:15px 22px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">VE:UM &amp; TILE PARTNERS</div>
+    <h1>타일 시공<br>ITP 체크리스트</h1>
+    <p class="lead">확인한 항목을 눌러 체크해 주세요. 체크하지 않은 항목은 미확인 또는 해당 없음으로 처리됩니다.</p>
+  </div>
+</header>
+
+<main class="wrap" id="formView">
+
+  <section class="block">
+    <div class="block-title">현장 정보</div>
+    <div class="field"><label class="label" for="address">현장주소<span class="req">*</span></label><input type="text" id="address" autocomplete="off"></div>
+    <div class="field"><label class="label" for="client">계약처<span class="req">*</span></label><input type="text" id="client" autocomplete="off"></div>
+    <div class="field"><label class="label" for="company">회사 이름<span class="req">*</span></label><input type="text" id="company" autocomplete="organization"></div>
+    <div class="field"><label class="label" for="inspectDate">점검일<span class="req">*</span></label><input type="date" id="inspectDate"></div>
+  </section>
+
+  <div id="sections"></div>
+
+  <section class="block">
+    <div class="block-title">비고 / 특이사항</div>
+    <div class="field">
+      <textarea id="note" placeholder="현장에서 따로 전달할 내용을 적어 주세요."></textarea>
+      <p class="help">공정 특이사항 사진은 카카오톡으로 보내 주세요.</p>
+    </div>
+    <p class="notice">상기에 표기되어 있지 않은 항목은 보편적 마감형태를 따릅니다.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-title">확인</div>
+    <div class="field"><label class="label" for="signCompany">회사<span class="req">*</span></label><input type="text" id="signCompany" autocomplete="organization"></div>
+    <div class="field"><label class="label" for="leader">현장팀장 이름<span class="req">*</span></label><input type="text" id="leader" autocomplete="name"></div>
+    <div class="field"><label class="label" for="position">직책</label><input type="text" id="position"></div>
+    <div class="field"><label class="label" for="signName">확인(서명)<span class="req">*</span></label><input type="text" id="signName" autocomplete="name"><p class="help">이름을 입력해 서명을 대신합니다.</p></div>
+    <div class="field"><label class="label" for="signDate">날짜<span class="req">*</span></label><input type="date" id="signDate"></div>
+  </section>
+
+  <button class="submit" id="submitBtn" type="button">제출하기</button>
+  <p class="err" id="err"></p>
+</main>
+
+<main class="wrap done" id="doneView">
+  <h2>제출이 완료되었습니다.<br>수고하셨습니다.</h2>
+  <p>특이사항 사진이 있다면 카카오톡으로 함께 보내 주세요.</p>
+  <p class="num" id="doneNum"></p>
+  <a class="kakao" href="https://pf.kakao.com/_XxbNjX/chat" target="_blank" rel="noopener">카카오톡으로 사진 보내기</a>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>비움앤타일 파트너스</b><br>
+    문의 카카오톡 채널 <a href="https://pf.kakao.com/_XxbNjX/chat" target="_blank" rel="noopener">비움앤타일</a><br>
+    veum.kr
+  </div>
+</footer>
+
+<script>
+/* ===== 설정: Apps Script 웹앱 URL을 붙여 넣으세요 ===== */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxJGQJOYfYcTcylWE_tPBPpDPChlR0AdyAai9Wh5Lg9EPJs9WBDfgH7NHj__jgJNQ9Fag/exec';
+
+const SECTIONS = [
+  { name: '욕실', title: '1. 욕실 확인', items: [
+    '방수 양생 상태 / 데미지 확인',
+    '샤워(욕조) / 세면대 / 변기 최소 사이즈 확보 되었는지 혹은 요청대로 시공되었는지',
+    '전선 등 타공 확인 되었는지',
+    '급배수 타공 홀쏘를 사용하여 3mm 이상 벗어나지 않는지',
+    '배수구 막힘 상태(작업 전) / 배수 테스트 확인(작업 후)',
+    '육가 설치 후 단차 및 내부 이물질 등 촬영 확인',
+    '육가 파이프 중앙 설치 여부 확인 (배수 시 간섭 여부 등)',
+    '베딩 물구배 확인 (샤워 10mm in 800mm / 밖 10mm in 1,000mm)',
+    '타일 레이아웃 사전 요청/설명된 시공대로 되었는지',
+    '타일 간 단차 확인 (육안상, 손걸림이 없는지 / 타일 자체의 문제인지 확인)',
+    '타일 모서리 깨짐, 커팅면 시공 시 그라인더 자국 등 안전상 문제 있는지 확인',
+    '바닥타일 배면 처리 등으로 80% 이상 채워져 빈 소리가 나지 않는지 확인',
+    '욕실 타일 도어씰(싯끼) 마감 시 바깥 마감재와의 단차 맞춰졌는지 확인',
+    '욕조 배수 테스트 영상 확인 (자바라 꽂은 상태로 촬영)',
+    '욕조 담수 테스트 확인',
+    '메지 쳐지거나 빠진 곳 있는지 확인',
+    '메지 시공 시 에폭시 / 본드 등 이물질 오염 여부 확인',
+    '시공 후 양생까지 출입으로 인한 훼손 없도록 조치되었는지 확인 (테이프 등)'
+  ]},
+  { name: '주방', title: '2. 주방 확인', items: [
+    '타일 레이아웃 사전 요청/설명된 대로 시공되었는지',
+    '상부장 / 하부장 높이 사전 설명된 대로 시공되었는지',
+    '날개벽 등 하부장 설치 부위 직각으로 시공되었는지',
+    '날개 노출면 / 후드 부위 추가 부위 있는지 확인',
+    '코너비드 마감부 뒷면 사춤 / 메지 탈락 있는지 확인',
+    '코너비드 / 도배(필름) 만나는 부위 노출 적절한지 (3~5mm) 현장 컨펌',
+    '창문 부위 시공 시 실리콘 두께 일정하게 뽑았는지 확인',
+    '메지 쳐지거나 빠진 곳 있는지 확인',
+    '메지 시공 시 에폭시 / 본드 등 이물질 오염 여부 확인'
+  ]},
+  { name: '현관', title: '3. 현관 확인', items: [
+    '타일 레이아웃 사전 요청/설명된 대로 시공되었는지',
+    '타일 디딤석 시공 시 중문 위치 / 마루 등 마감재 위치, 단차 확인',
+    '띄움장 시공 시 마감부 타일 300mm 시공되었는지',
+    '걸레받이 높이는 요청대로 되었는지',
+    '메지 쳐지거나 빠진 곳 있는지 확인',
+    '메지 시공 시 에폭시 / 본드 등 이물질 오염 여부 확인',
+    '타일 간 단차 확인 (육안상, 손걸림이 없는지 / 타일 자체의 문제인지 확인)',
+    '타일 모서리 깨짐, 커팅면 시공 시 그라인더 자국 등 안전상 문제 있는지 확인',
+    '바닥타일 배면 처리 등으로 80% 이상 채워져 빈 소리가 나지 않는지 확인',
+    '시공 후 양생까지 출입으로 인한 훼손 없도록 조치되었는지 확인 (테이프 등)'
+  ]},
+  { name: '베란다', title: '4. 베란다 확인', items: [
+    '타일 레이아웃 사전 요청/설명된 대로 시공되었는지',
+    '터닝도어 등 시공 부위 마감 적절한지',
+    '메지 쳐지거나 빠진 곳 있는지 확인',
+    '메지 시공 시 에폭시 / 본드 등 이물질 오염 여부 확인',
+    '타일 간 단차 확인 (육안상, 손걸림이 없는지 / 타일 자체의 문제인지 확인)',
+    '타일 모서리 깨짐, 커팅면 시공 시 그라인더 자국 등 안전상 문제 있는지 확인',
+    '바닥타일 배면 처리 등으로 80% 이상 채워져 빈 소리가 나지 않는지 확인',
+    '시공 후 양생까지 출입으로 인한 훼손 없도록 조치되었는지 확인 (테이프 등)'
+  ]}
+];
+
+const state = SECTIONS.map(s => ({ name: s.name, na: false, checked: new Set() }));
+const $ = id => document.getElementById(id);
+
+function render() {
+  const wrap = $('sections');
+  SECTIONS.forEach((s, si) => {
+    const el = document.createElement('section');
+    el.className = 'block sec' + (si === 0 ? ' open' : '');
+    el.innerHTML =
+      '<div class="sec-head"><span class="sec-name">' + s.title + '</span>' +
+      '<span><span class="sec-state" data-state></span><span class="chev"></span></span></div>' +
+      '<div class="sec-body">' +
+        '<div class="sec-tools"><button type="button" class="pill" data-na>이 공간은 시공 안 함</button></div>' +
+        '<p class="na-note">해당 없음으로 제출됩니다.</p>' +
+        '<div class="items">' + s.items.map((t, ii) =>
+          '<div class="item" data-i="' + ii + '" role="checkbox" aria-checked="false" tabindex="0"><span class="box"></span><span class="item-text">' + t + '</span></div>'
+        ).join('') + '</div>' +
+      '</div>';
+    el.querySelector('.sec-head').addEventListener('click', () => el.classList.toggle('open'));
+    el.querySelector('[data-na]').addEventListener('click', e => {
+      state[si].na = !state[si].na;
+      e.currentTarget.classList.toggle('active', state[si].na);
+      el.classList.toggle('na', state[si].na);
+      updateState(el, si);
+    });
+    el.querySelectorAll('.item').forEach(it => {
+      const toggle = () => {
+        const i = +it.dataset.i;
+        const set = state[si].checked;
+        set.has(i) ? set.delete(i) : set.add(i);
+        it.classList.toggle('on', set.has(i));
+        it.setAttribute('aria-checked', set.has(i));
+        updateState(el, si);
+      };
+      it.addEventListener('click', toggle);
+      it.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+    });
+    wrap.appendChild(el);
+    updateState(el, si);
+  });
+}
+
+function updateState(el, si) {
+  const st = el.querySelector('[data-state]');
+  const total = SECTIONS[si].items.length, n = state[si].checked.size;
+  st.textContent = state[si].na ? '해당 없음' : n + ' / ' + total;
+  st.classList.toggle('full', !state[si].na && n === total);
+}
+
+function prefill() {
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  $('inspectDate').value = today;
+  $('signDate').value = today;
+  const q = new URLSearchParams(location.search);
+  const map = { addr: 'address', client: 'client', company: 'company', leader: 'leader' };
+  Object.keys(map).forEach(k => { if (q.get(k)) $(map[k]).value = q.get(k); });
+  $('company').addEventListener('change', () => { if (!$('signCompany').value) $('signCompany').value = $('company').value; });
+  $('leader').addEventListener('change', () => { if (!$('signName').value) $('signName').value = $('leader').value; });
+  if ($('company').value) $('signCompany').value = $('company').value;
+}
+
+function showErr(msg) { const e = $('err'); e.textContent = msg; e.style.display = msg ? 'block' : 'none'; }
+
+async function submit() {
+  showErr('');
+  const req = ['address', 'client', 'company', 'inspectDate', 'signCompany', 'leader', 'signName', 'signDate'];
+  let first = null;
+  req.forEach(id => {
+    const bad = !$(id).value.trim();
+    $(id).classList.toggle('invalid', bad);
+    if (bad && !first) first = $(id);
+  });
+  if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); first.focus(); showErr('필수 항목(*)을 모두 입력해 주세요.'); return; }
+
+  const touched = state.some(s => s.na || s.checked.size);
+  if (!touched) { showErr('체크한 항목이 없습니다. 시공한 공간의 항목을 확인해 주세요.'); return; }
+
+  const data = {
+    address: $('address').value.trim(), client: $('client').value.trim(), company: $('company').value.trim(),
+    inspectDate: $('inspectDate').value,
+    sections: SECTIONS.map((s, si) => ({
+      name: s.name, na: state[si].na, items: s.items,
+      checked: state[si].na ? [] : s.items.filter((_, i) => state[si].checked.has(i))
+    })),
+    note: $('note').value.trim(),
+    signCompany: $('signCompany').value.trim(), leader: $('leader').value.trim(), position: $('position').value.trim(),
+    signName: $('signName').value.trim(), signDate: $('signDate').value
+  };
+
+  const btn = $('submitBtn');
+  btn.disabled = true; btn.textContent = '제출 중...';
+  try {
+    const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(data) });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || 'fail');
+    $('formView').style.display = 'none';
+    $('doneView').style.display = 'block';
+    $('doneNum').textContent = '접수번호 ' + out.id;
+    window.scrollTo(0, 0);
+  } catch (e) {
+    btn.disabled = false; btn.textContent = '제출하기';
+    showErr('제출에 실패했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.');
+  }
+}
+
+render();
+prefill();
+$('submitBtn').addEventListener('click', submit);
+</script>
+</body>
+</html>
